@@ -5,6 +5,7 @@ import { BookingConfirmation } from '../../core/models';
 import { Icon } from '../../shared/icon';
 import { apiErrorMessage } from '../../core/apis/api-error';
 import { ApiService } from '../../core/apis/api.service';
+import { beginCheckout } from '../../shared/checkout';
 
 
 @Component({
@@ -71,15 +72,17 @@ export class Confirmation {
     }
   }
 
-    pay(): void {
+      pay(): void {
     const b = this.booking;
     if (!b || this.paying()) return;
 
+    const checkout = beginCheckout();
     this.payError.set(null);
     this.paying.set(true);
     this.api.startCheckout(b.bookingRef, b.email).subscribe({
-      next: (r) => window.location.assign(r.checkoutUrl),
+      next: (r) => checkout.go(r.checkoutUrl),
       error: (err) => {
+        checkout.cancel();
         this.payError.set(apiErrorMessage(err));
         this.paying.set(false);
       },

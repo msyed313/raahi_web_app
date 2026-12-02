@@ -136,3 +136,18 @@ export interface GeoPoint {
   lat: number;
   lon: number;
 }
+
+export interface CheckoutResponse {
+  checkoutUrl: string;
+}
+
+export interface PaymentStatus {
+  bookingRef: string;
+  bookingStatus: string;
+  paymentStatus: string;
+  /** Initiated | Succeeded | Failed | Refunded: the state of this one payment attempt */
+  attemptStatus: string;
+  amount: number;
+  currency: string;
+  failureReason: string | null;
+}

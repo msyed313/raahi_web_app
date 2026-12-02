@@ -46,7 +46,7 @@ export class ApiService {
     return this.http.post<QuoteCreated>(`${this.base}/quotes`, request);
   }
     // ---------- online payment ----------
-  startCheckout(bookingRef: string, email: string): Observable<CheckoutResponse> {
+    startCheckout(bookingRef: string, email: string): Observable<CheckoutResponse> {
     return this.http.post<CheckoutResponse>(`${this.base}/payments/checkout`, { bookingRef, email });
   }
 
@@ -75,6 +75,6 @@ export class ApiService {
       toLon: to.lon,
     });
   }
-
+    
 
 }

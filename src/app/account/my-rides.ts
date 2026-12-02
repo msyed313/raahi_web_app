@@ -8,6 +8,7 @@ import { bookingStatusClass, paymentLabel, paymentStatusClass, statusLabel } fro
 import { Icon } from '../shared/icon';
 import { AccountTabs } from './account-tabs';
 import { ApiService } from '../core/apis/api.service';
+import { beginCheckout } from '../shared/checkout';
 
 interface RideView extends CustomerRide {
   pickup: Date;
@@ -230,15 +231,17 @@ export class MyRides implements OnInit {
         return `Pickup was ${spanText(diff)} ago`;
     }
   }
- payNow(r: RideView): void {
+   payNow(r: RideView): void {
     const email = this.auth.session()?.email;
     if (!email) return;
 
+    const checkout = beginCheckout();
     this.paying.set(r.bookingId);
     this.error.set(null);
     this.api.startCheckout(r.bookingRef, email).subscribe({
-      next: (res) => window.location.assign(res.checkoutUrl),
+      next: (res) => checkout.go(res.checkoutUrl),
       error: (err) => {
+        checkout.cancel();
         this.error.set(apiErrorMessage(err));
         this.paying.set(null);
       },
