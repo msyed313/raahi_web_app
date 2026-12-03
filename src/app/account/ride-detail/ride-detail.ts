@@ -6,6 +6,7 @@ import { apiErrorMessage } from '../../core/apis/api-error';
 import { CustomerAuthService, CustomerRideDetail } from '../../core/auth/customer-auth.service';
 import { bookingStatusClass, paymentLabel, paymentStatusClass, statusLabel, utc } from '../../core/status';
 import { Icon } from '../../shared/icon';
+import { TripMap } from '../../shared/trip-map';
 
 const CANCEL_REASONS = [
   'My plans changed',
@@ -17,7 +18,7 @@ const CANCEL_REASONS = [
 ];
 
 @Component({
-  imports: [RouterLink, DatePipe, DecimalPipe, ReactiveFormsModule, Icon],
+  imports: [RouterLink, DatePipe, DecimalPipe, ReactiveFormsModule, Icon, TripMap],
   selector: 'app-ride-detail',
   styles: ``,
   templateUrl: './ride-detail.html',
@@ -26,7 +27,7 @@ export class RideDetail implements OnInit {
   private readonly auth = inject(CustomerAuthService);
   private readonly fb = inject(FormBuilder);
   private readonly id = Number(inject(ActivatedRoute).snapshot.paramMap.get('id'));
-
+  readonly rideId = this.id;
   readonly reasons = CANCEL_REASONS;
   readonly ride = signal<CustomerRideDetail | null>(null);
   readonly loading = signal(false);

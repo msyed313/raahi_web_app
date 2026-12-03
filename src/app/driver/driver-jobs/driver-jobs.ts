@@ -7,9 +7,10 @@ import { DriverAuthService } from '../../core/auth/driver-auth.service';
 import { bookingStatusClass, statusLabel } from '../../core/status';
 import { Icon } from '../../shared/icon';
 import { DriverJob, DriverJobs, DriverProfile } from '../../core/drivermodels';
+import { LocationSharer } from '../location-sharer';
 
 @Component({
-  imports: [DatePipe, DecimalPipe, RouterLink, Icon],
+  imports: [DatePipe, DecimalPipe, RouterLink, Icon, LocationSharer],
   selector: 'app-driver-jobs',
   styles: ``,
   templateUrl: './driver-jobs.html',

@@ -43,7 +43,7 @@
               </p>
             }
           </section>
-
+          <app-trip-map kind="customer" [bookingId]="rideId" />
           <section class="card">
             <h2 class="text-sm font-semibold">Payment</h2>
             <div class="mt-2 space-y-1 text-xs text-slate-600">
@@ -119,7 +119,6 @@
               }
             </section>
           }
-
           <!-- Feedback -->
           @if (r.status === 'Completed') {
             <section class="card">

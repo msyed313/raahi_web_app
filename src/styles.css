@@ -1,5 +1,5 @@
 @import "tailwindcss";
-
+@import 'leaflet/dist/leaflet.css';
 /* Self-hosted Inter (no external font requests) */
 @import "@fontsource/inter/latin-400.css";
 @import "@fontsource/inter/latin-500.css";
